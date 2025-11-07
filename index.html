@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BrightWorks — Business & Portfolio</title>
+  <meta name="description" content="Minimal, modern, colorful one-page business & portfolio site." />
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #0f172a; /* slate-900 */
+      --muted:#475569; /* slate-600 */
+      --card:#ffffff;
+      --border:#e2e8f0;
+      --indigo:#6366f1;
+      --fuchsia:#d946ef;
+      --amber:#f59e0b;
+      --grad: linear-gradient(135deg,var(--indigo), var(--fuchsia), var(--amber));
+      --radius: 1.25rem;
+      --shadow: 0 10px 20px rgba(2,8,23,.08), 0 2px 6px rgba(2,8,23,.06);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, Apple Color Emoji, Segoe UI Emoji; color:var(--text); background: linear-gradient(#fff, #f8fafc 30%, #fff 60%);}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1120px;margin:0 auto;padding:0 1rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border-radius:1rem;border:1px solid var(--border);background:#fff;box-shadow:var(--shadow);font-weight:600}
+    .btn.primary{background:var(--indigo);color:#fff;border-color:transparent}
+    .btn.outline{background:#fff;color:var(--text)}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter: blur(8px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding: .9rem 0}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
+    .logo{width:32px;height:32px;border-radius:16px;background:var(--grad)}
+    .menu a{margin-left:1rem;color:#334155}
+    .menu .btn{margin-left:1rem}
+    .mobile-toggle{display:none;background:none;border:none}
+    @media (max-width: 760px) {
+      .menu{display:none}
+      .mobile-toggle{display:block}
+      .mobile-panel{display:grid;gap:.75rem;padding:1rem;border-top:1px solid var(--border)}
+      .mobile-panel a{color:#334155}
+    }
+    /* Hero */
+    .hero{position:relative;overflow:hidden}
+    .blob{position:absolute;inset: -20% 0 auto 50%; transform: translateX(-50%); width:min(80vw,700px); height:min(80vw,700px); filter: blur(60px); opacity:.55; background:var(--grad); border-radius: 50%}
+    .hero-inner{display:grid; gap:2rem; padding:6rem 0; grid-template-columns: 1.1fr .9fr}
+    .eyebrow{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.75);border:1px solid var(--border);padding:.4rem .7rem;border-radius:999px;color:#334155;font-size:.8rem}
+    .hero h1{font-size:clamp(2rem, 4vw + 1rem, 3.2rem);line-height:1.1;margin:.5rem 0}
+    .muted{color:var(--muted)}
+    .card{background:var(--card);border:1px solid var(--border);border-radius: calc(var(--radius) + .25rem);box-shadow:var(--shadow)}
+    .preview{aspect-ratio:4/3;position:relative;overflow:hidden}
+    .grid9{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
+    .grid9 div{border-radius:12px;background:linear-gradient(135deg,#eef2ff,#fae8ff,#fef3c7)}
+    .tag{position:absolute;left:.75rem;bottom:.75rem;display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.85);padding:.35rem .6rem;border-radius:999px;font-size:.8rem}
+    @media (max-width: 960px){ .hero-inner{grid-template-columns:1fr; padding:4rem 0} }
+    /* Sections */
+    section{padding:4rem 0}
+    h2{font-size:2rem;margin:0 0 .75rem}
+    /* Services */
+    .cards{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+    .cards .card{padding:1rem}
+    .chip{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:12px;background:var(--grad);color:#fff;font-weight:700}
+    @media (max-width: 960px){ .cards{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width: 640px){ .cards{grid-template-columns:1fr} }
+    /* Portfolio grid */
+    .gallery{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+    .gallery a{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--border);box-shadow:var(--shadow);background:#fff}
+    .gallery img{height:220px;width:100%;object-fit:cover;transition: transform .3s ease}
+    .gallery a:hover img{transform:scale(1.04)}
+    .gallery .meta{position:absolute;inset:auto 0 0 0;padding:.8rem;color:#fff;background: linear-gradient(0deg, rgba(0,0,0,.6), transparent 60%);display:flex;align-items:center;justify-content:space-between}
+    @media (max-width: 960px){ .gallery{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width: 640px){ .gallery{grid-template-columns:1fr} }
+    /* About */
+    .about{display:grid;gap:2rem;grid-template-columns: 1fr 1fr}
+    .about .img{border-radius:20px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+    @media (max-width: 960px){ .about{grid-template-columns:1fr} }
+    /* Contact */
+    .contact{display:grid;gap:1rem;grid-template-columns: 1.4fr .6fr}
+    .contact form{display:grid;gap:.8rem}
+    input, textarea{width:100%;padding:.9rem 1rem;border:1px solid var(--border);border-radius:14px;font:inherit}
+    textarea{min-height:140px;resize:vertical}
+    .stack{display:grid;gap:.8rem}
+    .follow{display:flex;gap:.6rem;flex-wrap:wrap}
+    .pill{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .8rem;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+    footer{border-top:1px solid var(--border);padding:1.2rem 0;background:#fff}
+    .footer-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .small{font-size:.94rem;color:#475569}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="logo"></span><span>BrightWorks</span></a>
+      <nav class="menu">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Let's talk</a>
+      </nav>
+      <button class="mobile-toggle" aria-label="Menu" onclick="document.querySelector('.mobile-panel').classList.toggle('open')">
+        ☰
+      </button>
+    </div>
+    <div class="container mobile-panel" style="display:none"></div>
+    <script>
+      // Simple mobile menu populate/toggle
+      (function(){
+        const panel = document.querySelector('.mobile-panel');
+        panel.style.display = 'none';
+        panel.innerHTML = `
+          <a href="#services" onclick="closeMenu()">Services</a>
+          <a href="#work" onclick="closeMenu()">Work</a>
+          <a href="#about" onclick="closeMenu()">About</a>
+          <a href="#contact" class="btn" onclick="closeMenu()">Let's talk</a>`;
+        function toggle(){ panel.style.display = panel.style.display==='none' ? 'grid' : 'none'; }
+        window.closeMenu = ()=>{ panel.style.display='none'; };
+        document.querySelector('.mobile-toggle').onclick = toggle;
+      })();
+    </script>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="blob" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">Modern • Minimal • Colorful</span>
+          <h1>Clean business & portfolio sites that convert</h1>
+          <p class="muted">I build fast, responsive websites with clear messaging, strong visuals, and a splash of color. Start simple today and expand as you grow.</p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+            <a href="#work" class="btn primary">See my work ➜</a>
+            <a href="#contact" class="btn outline">Get a quote</a>
+          </div>
+        </div>
+        <div class="card preview">
+          <div class="grid9">
+            <div></div><div></div><div></div>
+            <div></div><div></div><div></div>
+            <div></div><div></div><div></div>
+          </div>
+          <div class="tag">Portfolio Preview</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div style="max-width:700px">
+          <h2>What I do</h2>
+          <p class="muted">Start with a one‑pager. Add a blog, shop, or extra pages anytime.</p>
+        </div>
+        <div class="cards" style="margin-top:1rem">
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem">
+              <span class="chip">B</span><strong>Business Websites</strong>
+            </div>
+            <p class="muted">Conversion‑focused pages for your services and products.</p>
+          </div>
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem">
+              <span class="chip">D</span><strong>Design & Visuals</strong>
+            </div>
+            <p class="muted">Minimal layouts with bold accents and accessible color.</p>
+          </div>
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem">
+              <span class="chip">S</span><strong>Speed & SEO</strong>
+            </div>
+            <p class="muted">Fast loads, semantic HTML, and on‑page best practices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="work">
+      <div class="container">
+        <div style="display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
+          <div>
+            <h2>Selected work</h2>
+            <p class="muted">Swap these with your real projects and case studies.</p>
+          </div>
+          <a href="#contact" class="btn outline">Request full portfolio</a>
+        </div>
+        <div class="gallery">
+          <a href="#"><img src="https://picsum.photos/seed/a/800/600" alt="Project A"><div class="meta"><div>Brand & Site</div><div>Sunset Studio</div></div></a>
+          <a href="#"><img src="https://picsum.photos/seed/b/800/600" alt="Project B"><div class="meta"><div>Landing Page</div><div>Peak Fitness</div></div></a>
+          <a href="#"><img src="https://picsum.photos/seed/c/800/600" alt="Project C"><div class="meta"><div>Web App UI</div><div>Mint Finance</div></div></a>
+          <a href="#"><img src="https://picsum.photos/seed/d/800/600" alt="Project D"><div class="meta"><div>E‑commerce</div><div>Bluewater Co.</div></div></a>
+          <a href="#"><img src="https://picsum.photos/seed/e/800/600" alt="Project E"><div class="meta"><div>Portfolio</div><div>Nova Films</div></div></a>
+          <a href="#"><img src="https://picsum.photos/seed/f/800/600" alt="Project F"><div class="meta"><div>Case Study</div><div>Arc Agency</div></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container about">
+        <div class="img"><img src="https://picsum.photos/seed/profile/1200/800" alt="About photo"></div>
+        <div>
+          <h2>About BrightWorks</h2>
+          <p class="muted">I’m a designer‑developer who loves minimal interfaces with colorful highlights. My process is simple: discover, design, build, iterate. Most sites launch in days—not weeks.</p>
+          <ul class="stack">
+            <li>✅ Responsive, accessible, and fast</li>
+            <li>✅ SEO‑ready and analytics‑friendly</li>
+            <li>✅ Built to expand as you grow</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div style="max-width:700px">
+          <h2>Let’s work together</h2>
+          <p class="muted">Send a quick note—I'll reply with next steps and a timeline.</p>
+        </div>
+        <div class="contact" style="margin-top:1rem">
+          <div class="card" style="padding:1rem">
+            <h3 style="margin-top:0">Contact form</h3>
+            <!-- Replace action with your Formspree/Getform/Basin endpoint to enable submissions -->
+            <form method="POST" action="#">
+              <div style="display:grid;gap:.8rem;grid-template-columns:1fr 1fr">
+                <input name="name" placeholder="Your name" required>
+                <input type="email" name="email" placeholder="Email" required>
+              </div>
+              <input name="subject" placeholder="Subject">
+              <textarea name="message" placeholder="Tell me about your project" required></textarea>
+              <button type="submit" class="btn primary">Send message</button>
+            </form>
+          </div>
+          <div class="stack">
+            <div class="card" style="padding:1rem">
+              <h3 style="margin-top:0">Contact details</h3>
+              <div class="stack small">
+                <a class="pill" href="mailto:hello@example.com">✉️ hello@example.com</a>
+                <a class="pill" href="tel:+15551234567">📞 +1 (555) 123‑4567</a>
+              </div>
+            </div>
+            <div class="card" style="padding:1rem">
+              <h3 style="margin-top:0">Follow</h3>
+              <div class="follow">
+                <a class="pill" href="#" aria-label="GitHub">⬢ GitHub</a>
+                <a class="pill" href="#" aria-label="LinkedIn">in LinkedIn</a>
+                <a class="pill" href="#" aria-label="Instagram">◎ Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div style="display:flex;align-items:center;gap:.5rem">
+        <span class="logo" style="width:24px;height:24px;border-radius:10px"></span>
+        <span class="small">© <span id="year"></span> BrightWorks. All rights reserved.</span>
+      </div>
+      <div class="small">
+        <a href="#services">Services</a> · <a href="#work">Work</a> · <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
